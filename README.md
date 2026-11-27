@@ -1,0 +1,43 @@
+# Quantum-Safe Hybrid Authentication for Constrained Distributed Systems
+
+Code and data for the paper *"Quantum-Safe Hybrid Authentication for Constrained Distributed Systems: A Learning-Augmented, Latency- and Resource-Aware Approach."*
+
+The repository contains:
+
+| File | Purpose |
+|---|---|
+| `sim.py` | HyPACE compositional latency model, the reference emulator, the six authentication families (C1–C6), primitive-cost tables and link profiles |
+| `exp_a.py` | Latency characterisation, the scenario dataset, and Method A (gradient-boosted quantile regression with HyPACE features and split-conformal calibration, leave-one-device-out evaluation) |
+| `exp_b.py` | Method B: shielded LinUCB crypto-agility controller, baselines and ablations (10 seeds × 3 devices) |
+| `figs.py` | Reproduces every figure in the paper |
+| `res_a.json`, `res_b.json` | Results used for all tables and figures (floats rounded to 5 significant digits; CCDF samples thinned to every 4th point) |
+
+## Requirements
+
+Python 3.10+ and the packages in `requirements.txt`:
+
+```bash
+pip install -r requirements.txt
+```
+
+## Reproducing the results
+
+```bash
+python exp_a.py     # characterisation + Method A  -> res_a.json, train_rows.pkl  (~5 min on a laptop CPU)
+python exp_b.py     # Method B controller           -> res_b.json                  (~5 min)
+python figs.py      # figures fig1.png ... fig6.png
+```
+
+All experiments use fixed random seeds.
+
+## Important note on the data
+
+All results are produced by a **calibrated simulation**, not by hardware measurements. Measured anchors are the RP2040 (Cortex-M0+) ML-KEM/ML-DSA latencies of Chhetri et al. (arXiv:2603.19340) and the Raspberry Pi 4 liboqs throughputs reported by Berger et al. (arXiv:2503.10238). Every other parameter is an explicit modelling assumption and is listed in `sim.py` and in Tables 3–4 of the paper. To validate on hardware, replace the emulator in `sim.simulate()` with measured handshake traces.
+
+## Citation
+
+If you use this code, please cite the paper (citation details will be added on publication).
+
+## License
+
+MIT (see `LICENSE`).
