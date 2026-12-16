@@ -50,7 +50,7 @@ TRUE = {}
 for dev in DEVS:
     for rn, (loss, rtt) in REG.items():
         for a, fam in enumerate(sim.FAM_NAMES):
-            lat, en, _ = sim.simulate(dev, fam, LINK, loss, rtt, 20000, rng)
+            parts = [sim.simulate(dev, fam, LINK, loss, rtt, 20000, rng)[:2] for _ in range(20)]; lat = np.concatenate([q[0] for q in parts]); en = np.concatenate([q[1] for q in parts])
             POOL[(dev, rn, a)] = (lat, en)
             TRUE[(dev, rn, a)] = dict(lat=float(lat.mean()), en=float(en.mean()), miss=float((lat > D).mean()),
                                       p95=float(np.quantile(lat, .95)), p99=float(np.quantile(lat, .99)))

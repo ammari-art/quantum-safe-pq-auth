@@ -1,7 +1,7 @@
 {
-  "title": "Quantum-Safe Hybrid Authentication for Constrained Distributed Systems: Code and Simulation Data (v1.0)",
+  "title": "Quantum-Safe Hybrid Authentication for Constrained Distributed Systems: Code and Simulation Data (v1.1)",
   "upload_type": "software",
-  "description": "Python code and simulation result data for the paper \"Quantum-Safe Hybrid Authentication for Constrained Distributed Systems: A Learning-Augmented, Latency- and Resource-Aware Approach\". Includes the HyPACE compositional latency model, the reference emulator, the conformal tail-latency predictor (Method A), the shielded contextual-bandit controller (Method B), figure scripts and result files.",
+  "description": "Python code and simulation result data for the paper \"Quantum-Safe Hybrid Authentication for Constrained Distributed Systems: A Learning-Augmented, Latency- and Resource-Aware Approach\". Includes the HyPACE compositional latency model, the reference emulator, the conformal tail-latency predictor (Method A), the shielded contextual-bandit controller (Method B), figure scripts and result files. Version 1.1 adds the sensitivity analysis and enlarges the outcome pools of Method B.",
   "creators": [
     {
       "name": "Shihab, Ammar I.",

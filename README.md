@@ -8,9 +8,13 @@ The repository contains:
 |---|---|
 | `sim.py` | HyPACE compositional latency model, the reference emulator, the six authentication families (C1–C6), primitive-cost tables and link profiles |
 | `exp_a.py` | Latency characterisation, the scenario dataset, and Method A (gradient-boosted quantile regression with HyPACE features and split-conformal calibration, leave-one-device-out evaluation) |
-| `exp_b.py` | Method B: shielded LinUCB crypto-agility controller, baselines and ablations (10 seeds × 3 devices) |
+| `exp_b.py` | Method B: shielded LinUCB crypto-agility controller, baselines and ablations (10 seeds × 3 devices; 400,000 emulated handshakes per outcome pool) |
 | `figs.py` | Reproduces every figure in the paper |
 | `res_a.json`, `res_b.json` | Results used for all tables and figures (floats rounded to 5 significant digits; CCDF samples thinned to every 4th point) |
+| `sensitivity.py`, `sens_control.py`, `fastsend.c` | Sensitivity to the assumed parameters (Section 3.4, Table 10); run order in `SENSITIVITY.md` |
+| `res_sens.json`, `res_ctrl.json` | Results behind Table 10 |
+| `fig6_tikz.tex` | LaTeX source of Figure 6, drawn from `res_b.json` |
+| `exp_b_noC4.py`, `res_b_noC4.json` | Method B repeated without C4 (FN-DSA), because FIPS 206 is not yet published (Section 3.3, Table 9) |
 
 ## Requirements
 
@@ -33,6 +37,12 @@ All experiments use fixed random seeds.
 ## Important note on the data
 
 All results are produced by a **calibrated simulation**, not by hardware measurements. Measured anchors are the RP2040 (Cortex-M0+) ML-KEM/ML-DSA latencies of Chhetri et al. (arXiv:2603.19340) and the Raspberry Pi 4 liboqs throughputs reported by Berger et al. (arXiv:2503.10238). Every other parameter is an explicit modelling assumption and is listed in `sim.py` and in Tables 3–4 of the paper. To validate on hardware, replace the emulator in `sim.simulate()` with measured handshake traces.
+
+## Changes in v1.1
+
+- `exp_b.py` draws session outcomes from 400,000 handshakes per pool instead of 20,000, and `res_b.json` is updated. On the RP2040 the smaller pools left enough sampling error to change the ranking of two near-tied families.
+- The sensitivity analysis was added.
+- Method B was repeated without C4; the advantage of the controller over the optimiser disappears in that case.
 
 ## Citation
 
