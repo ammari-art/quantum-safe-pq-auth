@@ -52,7 +52,7 @@ If you use this code, please cite the paper (citation details will be added on p
 
 MIT (see `LICENSE`).
 
-## Revision (v1.1): validation and stronger baselines
+## Revision (v1.2): validation and stronger baselines
 
 | File | Purpose |
 |---|---|
@@ -63,4 +63,4 @@ MIT (see `LICENSE`).
 
 Run `python validate_hypace.py`, then `python exp_a.py` (creates `train_rows.pkl`), `python exp_a2.py` and `python exp_b2.py`. The original policies and predictors reproduce the v1.0 results exactly; the new baselines use separate random streams.
 
-`exp_b.py` is restored to the version that produced the published results (20,000 emulated handshakes per pool).
+Note: `exp_b2.py` reruns Method B with 20,000 emulated handshakes per outcome pool, as in the JPDC manuscript; `exp_b.py` (v1.1) uses 400,000.
